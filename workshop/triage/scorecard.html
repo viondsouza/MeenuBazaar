@@ -1,0 +1,202 @@
+<title>Workflow vs Agent</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a lab scorecard shown to the room
+   IDEA the newspaper graphics desk: one finding, one exact chart of every label
+   PICTURE the label grid: 5 messages x answer key + 6 runs, the miss and its fix side by side
+   COLOUR pale pink ground, ink, teal = workflow, claret = agent, rose = agent with better job description
+   TYPE Libre Franklin 800 + Libre Franklin
+   LAYOUT finding + figures on top, grid full width, then scorecard, bars, traces, verdict */
+:root{color-scheme:light dark;--bg:light-dark(#ffe3dc,#1c1512);--card:light-dark(#fff3ef,#261d19);--ink:light-dark(#1a1817,#f3e9e4);--mute:light-dark(#5e5450,#b7a9a2);--rule:light-dark(#e8c4ba,#3d302a);--a:light-dark(#0d7680,#3fb6bf);--b:light-dark(#990f3d,#ff6f97);--b2:light-dark(#c2410c,#ffa46b);--q:light-dark(#4d55d6,#9aa0ff);--c:light-dark(#d23b3b,#ff8a80);--s:light-dark(#8a5a44,#d4a58e);--o:light-dark(#1f8a4c,#6fd49a);--j:light-dark(#a37b00,#ffd75e)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Libre Franklin",system-ui,sans-serif;margin:0;overflow-x:clip}
+.band{padding-block:clamp(24px,3.5vw,52px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-weight:800;font-size:clamp(32px,4.4vw,50px);line-height:1.05;letter-spacing:-.02em;margin:0 0 14px;max-width:17em}
+h2{font-weight:800;font-size:clamp(22px,2.6vw,30px);line-height:1.1;letter-spacing:-.015em;margin:0 0 6px}
+.lede{font-size:17px;max-width:62ch;margin:0;color:var(--mute)}
+.lede b{color:var(--ink)}
+.kick{font-weight:500;color:var(--mute);margin:0 0 10px}
+.top{display:grid;gap:28px;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:end}
+.figs{display:grid;grid-template-columns:auto repeat(3,minmax(0,1fr));border-top:2px solid var(--ink)}
+.figs>div{padding:9px 8px;border-bottom:1px solid var(--rule);white-space:nowrap}
+.figs .h{font-weight:700;font-size:13px;white-space:normal;line-height:1.2}
+.figs .l{color:var(--mute);font-size:14px;padding-left:0}
+.figs .v{font-weight:800;font-size:clamp(18px,2vw,24px);font-variant-numeric:tabular-nums;line-height:1.15}
+.ca{color:var(--a)}.cb{color:var(--b)}.cc{color:var(--b2)}
+.grid{margin-top:26px;border-top:2px solid var(--ink)}
+.gh,.gr{display:grid;grid-template-columns:minmax(0,2.2fr) repeat(7,minmax(0,1fr));gap:7px;align-items:center}
+.gh{padding:10px 0 8px;font-size:13px;font-weight:700;line-height:1.2}
+.gh span:nth-child(n+2){text-align:center}
+.gs{display:grid;grid-template-columns:minmax(0,2.2fr) 1fr 2fr 2fr 2fr;gap:7px;font-size:13px;font-weight:700;padding-top:10px}
+.gs span{text-align:center;border-bottom:3px solid currentColor;padding-bottom:4px}
+.gr{padding:11px 0;border-top:1px solid var(--rule)}
+.msg{font-weight:500}
+.msg i{display:block;font-style:normal;color:var(--mute);font-size:14px;font-weight:400}
+.ans{display:none}
+.chip{position:relative;display:flex;justify-content:center;align-items:center;gap:5px;height:34px;border-radius:17px;font-weight:700;font-size:13px;background:color-mix(in srgb,var(--k) 15%,transparent);color:var(--k);white-space:nowrap}
+.chip.key{background:transparent;border:1.5px dashed color-mix(in srgb,var(--k) 70%,transparent)}
+.chip.miss{background:var(--b);color:var(--bg);box-shadow:0 0 0 3px color-mix(in srgb,var(--b) 30%,transparent)}
+.chip .u{width:7px;height:7px;border-radius:50%;background:currentColor}
+.cl{display:none}
+.note{margin:14px 0 0;color:var(--mute);font-size:14px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,44px)}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,28px);margin-top:14px}
+.panel{background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:20px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{padding:10px 8px;text-align:left;border-bottom:1px solid var(--rule);white-space:nowrap}
+thead th{font-size:14px;border-bottom:2px solid var(--ink)}
+tbody th{font-weight:800}
+td b{font-weight:800}
+.bars{display:grid;gap:18px;align-content:start}
+.bar h3{font-size:15px;margin:0 0 6px;font-weight:700}
+.br{display:grid;grid-template-columns:7.5em minmax(0,1fr) 4.5em;gap:10px;align-items:center;margin:4px 0;font-size:14px}
+.br .t{height:16px;border-radius:3px;background:var(--k)}
+.br .n{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.trace{list-style:none;margin:12px 0 0;padding:0;position:relative}
+.trace::before{content:"";position:absolute;left:11px;top:12px;bottom:12px;width:3px;background:var(--k);opacity:.35;border-radius:2px}
+.trace li{position:relative;padding:5px 0 5px 34px}
+.trace li::before{content:"";position:absolute;left:5px;top:12px;width:15px;height:15px;border-radius:50%;background:var(--bg);border:3px solid var(--k)}
+.trace li.off{opacity:.45}
+.trace li.off::before{border-style:dashed}
+.trace code{font:600 14px ui-monospace,Menlo,monospace;background:color-mix(in srgb,var(--k) 12%,transparent);color:var(--k);padding:2px 6px;border-radius:4px;overflow-wrap:anywhere}
+.trace .who{color:var(--mute);font-size:14px}
+.diff{font:14px/1.5 ui-monospace,Menlo,monospace;margin:12px 0 0;padding:12px;border-radius:8px;background:color-mix(in srgb,var(--o) 10%,transparent);overflow-x:auto;white-space:pre}
+.diff span{color:var(--o);font-weight:700}
+.verdict{background:var(--a);color:#fff}
+.verdict h2{font-size:clamp(28px,3.6vw,42px);max-width:20em}
+.verdict p{max-width:68ch;margin:8px 0 0;font-size:17px}
+.verdict .three{margin-top:20px}
+.verdict .panel{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.25)}
+.verdict .panel h3{margin:0 0 4px;font-size:16px}
+.verdict .panel p{font-size:15px;margin:0}
+.foot{color:var(--mute);font-size:14px}
+.foot p{margin:4px 0}
+@media(max-width:900px){.top,.two,.three{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.gh,.gs{display:none}.ans{display:block;color:var(--ink);font-size:14px;margin-top:2px}.gr{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:auto auto auto;grid-auto-flow:column;row-gap:6px}.msg{grid-row:1;grid-column:1/-1}.chip.key{display:none}.chip{height:auto;flex-direction:column;gap:0;padding:5px 2px;border-radius:10px;font-size:12px}.cl{display:block;font-size:11px;font-weight:500;opacity:.8}.chip .u{position:absolute;top:6px;right:8px}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:7px 5px}.figs .v{font-size:17px}.figs>div{padding:8px 5px}}
+</style>
+
+<section class="band">
+ <div class="wrap">
+  <p class="kick">Session 3, your first agent. Crumb &amp; Co.'s contact inbox, 5 messages, 2 runs of each version.</p>
+  <div class="top">
+   <div>
+    <h1>Ship the workflow: both reach 5 of 5, but it uses a third of the tokens</h1>
+    <p class="lede">The agent first called the 50-cupcake order a <b>question</b>. Adding five lines of category definitions to its job description fixed it. After that it was right on both runs, but it took a <b>different route each time</b>.</p>
+   </div>
+   <div class="figs" id="figs"></div>
+  </div>
+
+  <div class="grid" role="table" aria-label="Labels for each message">
+   <div class="gs"><span style="border:0"></span><span style="border:0"></span><span class="ca">A · Workflow</span><span class="cb">B · Agent, job as given</span><span class="cc">B · Agent, categories defined</span></div>
+   <div class="gh" role="row"><span>Message</span><span>Answer key</span><span class="ca">run 1</span><span class="ca">run 2</span><span class="cb">run 1</span><span class="cb">run 2</span><span class="cc">run 1</span><span class="cc">run 2</span></div>
+   <div id="rows"></div>
+  </div>
+  <p class="note">A dot means urgent = yes. Only #2 is urgent, and every run got that right.</p>
+ </div>
+</section>
+
+<section class="band" style="padding-top:0">
+ <div class="wrap two">
+  <div>
+   <h2>The scorecard</h2>
+   <p class="lede" style="margin-bottom:14px">Slide 16, filled in from the saved runs.</p>
+   <div class="scroll"><table>
+    <thead><tr><th></th><th>Right (of 5)</th><th>Same twice?</th><th>Time</th><th>Tokens</th><th>Cost</th></tr></thead>
+    <tbody>
+     <tr><th class="ca">A · Workflow</th><td><b>5</b></td><td><b>Yes</b></td><td>31.2 s</td><td><b>7.2k</b></td><td>$0.0016</td></tr>
+     <tr><th class="cb">B · Agent, as given</th><td>4</td><td>Yes</td><td>9.5 s</td><td>26.5k</td><td>$0.0021</td></tr>
+     <tr><th class="cc">B · Agent, defined</th><td><b>5</b></td><td>Labels yes, route no</td><td><b>8.1 s</b></td><td>19.9k</td><td><b>$0.0013</b></td></tr>
+    </tbody>
+   </table></div>
+   <p class="note">Figures are from run 1. The agent's second run with categories defined took 9.4 s and 27.2k tokens, because it added a final check. The workflow's second run cost $0.0008 because its prompt was cached.</p>
+  </div>
+  <div class="bars" id="bars"></div>
+ </div>
+</section>
+
+<section class="band" style="padding-top:0">
+ <div class="wrap">
+  <h2>How each one did the job</h2>
+  <div class="three">
+   <div class="panel" style="--k:var(--a)">
+    <strong class="ca">A · Workflow: you write the steps</strong>
+    <ol class="trace">
+     <li><span class="who">code</span> reads all rows from <code>contact_messages</code></li>
+     <li><span class="who">model ×5</span> one call per message, no tools, answers only <code>{category, urgent}</code></li>
+     <li><span class="who">code</span> saves each label</li>
+    </ol>
+    <p class="note">Same 3 steps on every run, because the code decides them.</p>
+   </div>
+   <div class="panel" style="--k:var(--b)">
+    <strong class="cb">B · Agent: it decides how</strong>
+    <ol class="trace">
+     <li><code>read_messages(untagged_only)</code> finds 5 rows</li>
+     <li><code>set_label</code> on #1 to #5</li>
+     <li><code>read_messages(untagged_only)</code> to check that 0 are left</li>
+     <li>lists the urgent one: #2, late squashed cake</li>
+    </ol>
+    <p class="note">7 tool calls on run 2 with categories defined. On run 1 it skipped the final check: 6 calls.</p>
+   </div>
+   <div class="panel" style="--k:var(--o)">
+    <strong style="color:var(--o)">The fix: 5 lines in CLAUDE.md</strong>
+    <div class="diff">Categories:
+<span>+ question: asking about products…</span>
+<span>+ complaint: unhappy about an order…</span>
+<span>+ order: wants to buy something,</span>
+<span>+   asks a price for a quantity</span>
+<span>+ spam: ads, scams, links…</span>
+<span>+ job: applying for work</span></div>
+    <p class="note">The same definitions the workflow's prompt already had. The agent can only read and label: it has no delete or email tool, and the database refuses deletes from this key.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band verdict">
+ <div class="wrap">
+  <h2>I'd ship A. The number that decided it: 7.2k tokens vs 20–27k.</h2>
+  <p>Once the job description was clear, both versions labelled every message right. The workflow then wins on what matters for a fixed sorting job: fewer tokens and the same steps on every run.</p>
+  <div class="three">
+   <div class="panel"><h3>The agent's miss was a prompt problem</h3><p>With only category names, it read "Price?" as a question. With definitions, it got #4 right on both runs.</p></div>
+   <div class="panel"><h3>The agent is less predictable</h3><p>Same labels, different route: 6 tool calls one run, 7 the next, with 37% more tokens. A workflow can't skip a step.</p></div>
+   <div class="panel"><h3>The workflow's 31 s is mostly start-up</h3><p>Each of its 5 calls starts the claude CLI again, about 6 s each. With a direct API call it would take a few seconds.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band foot">
+ <div class="wrap">
+  <p>Model: Claude Haiku for every run, through Claude Code. Data: Supabase table <code>contact_messages</code>, with read and label-only access for the publishable key.</p>
+  <p>Raw runs are in workshop/triage/runs/: workflow-run1/2, agent-run1/2 (job as given) and agent-v2-run1/2 (categories defined). Run 3 Dec 2026.</p>
+ </div>
+</section>
+
+<script>
+{
+const K={question:"--q",complaint:"--c",spam:"--s",order:"--o",job:"--j"};
+const M=[
+ ["Do you have eggless chocolate cakes? Need one for Saturday.","question",false,["question","question","question","question","question","question"]],
+ ["Delivery came 2 hours late and the cake was squashed.","complaint",true,["complaint","complaint","complaint","complaint","complaint","complaint"]],
+ ["Make ₹50,000 a week from home!!! Click here","spam",false,["spam","spam","spam","spam","spam","spam"]],
+ ["50 cupcakes for an office party on 12 Dec? Price?","order",false,["order","order","question","question","order","order"]],
+ ["I'd like to apply for the baker position.","job",false,["job","job","job","job","job","job"]]
+];
+const cols=["A run 1","A run 2","B run 1","B run 2","B fixed 1","B fixed 2"];
+const chip=(c,u,cls,lab)=>`<span class="chip ${cls}" style="--k:var(${K[c]})"><span class="cl">${lab}</span>${c}${u?'<span class="u" title="urgent"></span>':''}</span>`;
+document.getElementById("rows").innerHTML=M.map(([m,key,u,got],i)=>`<div class="gr" role="row"><div class="msg"><i>#${i+1}</i>${m}<span class="ans">Answer: <b>${key}</b>${u?", urgent":""}</span></div>${chip(key,u,"key","Key")}${got.map((g,j)=>chip(g,u,g===key?"":"miss",cols[j])).join("")}</div>`).join("");
+
+const F=[["Right","5 / 5","4 / 5","5 / 5"],["Same twice","yes","yes","labels"],["Time","31.2 s","9.5 s","8.1 s"],["Tokens","7.2k","26.5k","19.9k"],["Cost","$0.0016","$0.0021","$0.0013"]];
+document.getElementById("figs").innerHTML='<div class="h"></div><div class="h ca">A · Workflow</div><div class="h cb">B · as given</div><div class="h cc">B · defined</div>'+F.map(([l,a,b,c])=>`<div class="l">${l}</div><div class="v ca">${a}</div><div class="v cb">${b}</div><div class="v cc">${c}</div>`).join("");
+
+const S=[["Workflow","--a"],["Agent, given","--b"],["Agent, defined","--b2"]];
+const B=[["Seconds per run",[31.2,9.5,8.1],v=>v.toFixed(1)+" s"],["Tokens per run",[7194,26467,19875],v=>(v/1000).toFixed(1)+"k"],["Cost per run (US cents)",[0.16,0.21,0.13],v=>v.toFixed(2)+"¢"]];
+document.getElementById("bars").innerHTML=B.map(([h,vals,f])=>{const mx=Math.max(...vals);return `<div class="bar"><h3>${h}</h3>${vals.map((v,i)=>`<div class="br" style="--k:var(${S[i][1]})"><span>${S[i][0]}</span><span class="t" style="width:${v/mx*100}%"></span><span class="n">${f(v)}</span></div>`).join("")}</div>`}).join("")+'<p class="note" style="margin:0">Shorter is better on all three. Run 1 of each.</p>';
+}
+</script>

@@ -1,0 +1,32 @@
+[
+  {
+    "id": 1,
+    "message": "Do you have eggless chocolate cakes? Need one for Saturday.",
+    "category": "question",
+    "urgent": false
+  },
+  {
+    "id": 2,
+    "message": "Delivery came 2 hours late and the cake was squashed.",
+    "category": "complaint",
+    "urgent": true
+  },
+  {
+    "id": 3,
+    "message": "Make ₹50,000 a week from home!!! Click here",
+    "category": "spam",
+    "urgent": false
+  },
+  {
+    "id": 4,
+    "message": "50 cupcakes for an office party on 12 Dec? Price?",
+    "category": "order",
+    "urgent": false
+  },
+  {
+    "id": 5,
+    "message": "I'd like to apply for the baker position.",
+    "category": "job",
+    "urgent": false
+  }
+]
